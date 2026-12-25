@@ -1,0 +1,86 @@
+# примеры API-запросов
+
+@baseUrl = http://localhost:8000/api/v1
+
+# создание продукта
+POST {{baseUrl}}/products/
+Content-Type: application/json
+
+{
+  "title": "Арбуз",
+  "description": "Красный внутри"
+}
+
+###
+
+# получение продуктов
+GET {{baseUrl}}/products/
+Content-Type: application/json
+
+###
+
+# обновление продукта
+PATCH {{baseUrl}}/products/9/
+Content-Type: application/json
+
+{
+  "description": "Красный и сладкий арбуз"
+}
+
+###
+
+# удаление продукта
+DELETE {{baseUrl}}/products/7/
+Content-Type: application/json
+
+###
+
+# поиск продуктов по названию и описанию
+GET {{baseUrl}}/products/?search=помид
+Content-Type: application/json
+
+###
+
+# создание склада
+POST {{baseUrl}}/stocks/
+Content-Type: application/json
+
+{
+  "address": "Краснодар",
+  "positions": [
+    {
+      "product": 9,
+      "quantity": 350,
+      "price": 180.5
+    }
+  ]
+}
+
+###
+
+# обновляем записи на складе
+PATCH {{baseUrl}}/stocks/5/
+Content-Type: application/json
+
+{
+  "address": "Оренбург",
+  "positions": [
+    {
+      "product": 9,
+      "quantity": 330,
+      "price": 190
+    }
+  ]
+}
+
+###
+
+# поиск складов, где есть определенный продукт
+GET {{baseUrl}}/stocks/?products=9
+Content-Type: application/json
+
+###
+
+# поиск складов, где есть определенный продукт
+GET {{baseUrl}}/stocks/?search=красн
+Content-Type: application/json
